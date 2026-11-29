@@ -64,11 +64,11 @@ $register_ids(CommentOptionsPopup) {
         switchToMenu(copyCommentButton, copyCommentMenu);
 
         reportMenu->ignoreAnchorPointForPosition(false);
+        reportMenu->setContentWidth(background->getContentWidth() - 15.f);
         reportMenu->setLayout(
             RowLayout::create()
                 ->setAxisReverse(true)
         );
-        reportMenu->setContentWidth(background->getContentWidth() - 15.f);
     }
 }
 
