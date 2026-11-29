@@ -52,6 +52,7 @@ $register_ids(CommentOptionsPopup) {
 
         auto copyCommentMenu = CCMenu::create();
         copyCommentMenu->setID("copy-comment-menu");
+        copyCommentMenu->setAnchorPoint({0.5f, 1.f});
         copyCommentMenu->setContentSize(copyCommentButton->getContentSize());
         copyCommentMenu->setContentHeight(background->getContentHeight() - 15.f);
         copyCommentMenu->ignoreAnchorPointForPosition(false);
@@ -61,7 +62,7 @@ $register_ids(CommentOptionsPopup) {
         copyCommentMenu->setLayout(
             ColumnLayout::create()
                 ->setAxisReverse(true)
-                ->setAxisAlignment(AxisAlignment::Start)
+                ->setAxisAlignment(AxisAlignment::End)
         );
         this->m_mainLayer->addChild(copyCommentMenu);
 
