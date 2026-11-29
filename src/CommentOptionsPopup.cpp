@@ -6,7 +6,7 @@ using namespace geode::prelude;
 using namespace geode::node_ids;
 
 $register_ids(CommentOptionsPopup) {
-    if (m_comment->m_commentDeleted || !this->m_mainLayer) return;
+    if (this->m_comment->m_commentDeleted || !this->m_mainLayer) return;
 
     this->m_mainLayer->setID("main-layer");
 
@@ -34,8 +34,10 @@ $register_ids(CommentOptionsPopup) {
         auto copyCommentButton = reportMenu->getChildByID("copy-comment-button");
         auto reportCommentButton = reportMenu->getChildByID("report-comment-button");
         auto background = this->m_mainLayer->getChildByID("background");
+        bool isOwnComment = this->m_comment->m_userScore->m_accountID == GJAccountManager::sharedState()->m_accountID.value();
 
-        if (!closeButton || !copyCommentButton || !reportCommentButton || !background) return;
+        if (!closeButton || !copyCommentButton || !background) return;
+        if (!reportCommentButton && !isOwnComment) log::warn("Report Button node was not in its expected place for a comment that was not your own! Node IDs may be incorrect!");
 
         auto winSizeHalved = CCDirector::get()->getWinSize() / 2.f;
 
