@@ -57,6 +57,10 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
         if (!self.setHookPriority("PlayLayer::setupHasCompleted", GEODE_ID_PRIORITY)) {
             log::warn("Failed to set PlayLayer::setupHasCompleted hook priority, node IDs may not work properly");
         }
+
+        if (!self.setHookPriority("PlayLayer::showNewBest", GEODE_ID_PRIORITY)) {
+            log::warn("Failed to set PlayLayer::showNewBest hook priority, node IDs may not work properly");
+        }
     }
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
@@ -132,4 +136,42 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
         }
     }
 
+    void showNewBest(bool newReward, int orbs, int diamonds, bool demonKey, bool noRetry, bool noTitle) {
+        std::unordered_set<CCNode*> nodes;
+        for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
+            nodes.insert(child);
+        }
+
+        PlayLayer::showNewBest(newReward, orbs, diamonds, demonKey, noRetry, noTitle);
+
+        for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
+            if (nodes.contains(child))
+                continue;
+
+            if (child->getZOrder() != 100)
+                continue;
+
+            child->setID("new-best-node");
+
+            int index = 0;
+
+            // New Best sprite / "New Reward!" label / random label (if "Do Not" is enabled)
+            if (!noTitle)
+                setIDSafe(child, index++, "title");
+
+            setIDSafe(child, index++, "percentage-label");
+
+            if (diamonds > 0) {
+                setIDSafe(child, index++, "diamonds-label");
+                setIDSafe(child, index++, "diamonds-icon");
+            }
+
+            if (orbs > 0) {
+                setIDSafe(child, index++, "orbs-label");
+                setIDSafe(child, index++, "orbs-icon");
+            }
+
+            break;
+        }
+    }
 };
