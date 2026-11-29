@@ -37,7 +37,7 @@ $register_ids(CommentOptionsPopup) {
 
         if (!closeButton || !copyCommentButton || !reportCommentButton || !background) return;
 
-        auto winSizeHalved = CCDirector::get()->getwinSize() / 2.f;
+        auto winSizeHalved = CCDirector::get()->getWinSize() / 2.f;
 
         auto closeBtnMenu = CCMenu::create();
         closeBtnMenu->setID("close-menu");
