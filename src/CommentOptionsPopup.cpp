@@ -37,31 +37,33 @@ $register_ids(CommentOptionsPopup) {
 
         if (!closeButton || !copyCommentButton || !reportCommentButton || !background) return;
 
-        auto winSize = CCDirector::get()->getWinSize();
+        auto winSizeHalved = CCDirector::get()->getwinSizeHalved() / 2.f;
 
         auto closeBtnMenu = CCMenu::create();
         closeBtnMenu->setID("close-menu");
         closeBtnMenu->setContentSize(closeButton->getContentSize());
         closeBtnMenu->ignoreAnchorPointForPosition(false);
-        closeBtnMenu->setPosition({winSize.width - 142.f, winSize.height + 73.f});
-        this->m_mainLayer->addChild(closeBtnMenu);
+        closeBtnMenu->setPosition({winSizeHalved.width - 142.f, winSizeHalved.height + 73.f});
         
         switchToMenu(closeButton, closeBtnMenu);
+        closeBtnMenu->setLayout(RowLayout::create());
+        closeBtnMenu->setLayout(nullptr);
+        this->m_mainLayer->addChild(closeBtnMenu);
 
         auto copyCommentMenu = CCMenu::create();
         copyCommentMenu->setID("copy-comment-menu");
         copyCommentMenu->setContentSize(copyCommentButton->getContentSize());
         copyCommentMenu->setContentHeight(background->getContentHeight() - 15.f);
         copyCommentMenu->ignoreAnchorPointForPosition(false);
-        copyCommentMenu->setPosition({winSize.width + 132.f, winSize.height + 78.f});
+        copyCommentMenu->setPosition({winSizeHalved.width + 132.f, winSizeHalved.height + 78.f});
+        
+        switchToMenu(copyCommentButton, copyCommentMenu);
         copyCommentMenu->setLayout(
             ColumnLayout::create()
                 ->setAxisReverse(true)
                 ->setAxisAlignment(AxisAlignment::Start)
         );
         this->m_mainLayer->addChild(copyCommentMenu);
-        
-        switchToMenu(copyCommentButton, copyCommentMenu);
 
         reportMenu->ignoreAnchorPointForPosition(false);
         reportMenu->setContentWidth(background->getContentWidth() - 15.f);
