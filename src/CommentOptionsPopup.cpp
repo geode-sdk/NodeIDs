@@ -70,6 +70,7 @@ $register_ids(CommentOptionsPopup) {
 
         reportMenu->ignoreAnchorPointForPosition(false);
         reportMenu->setContentWidth(background->getContentWidth() - 15.f);
+        reportMenu->setContentHeight(30.f);
         reportMenu->setLayout(
             RowLayout::create()
                 ->setAxisReverse(true)
