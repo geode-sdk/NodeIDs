@@ -72,7 +72,7 @@ $register_ids(CommentOptionsPopup) {
     }
 }
 
-struct CommentOptionsPopup : Modify<CommentOptionsPopupIDs, CommentOptionsPopup> {
+struct CommentOptionsPopupIDs : Modify<CommentOptionsPopupIDs, CommentOptionsPopup> {
     static void onModify(auto& self) {
         if (!self.setHookPriority("CommentOptionsPopup::init", GEODE_ID_PRIORITY)) {
             log::warn("Failed to set CommentOptionsPopup::init hook priority, node IDs may not work properly");
@@ -81,7 +81,9 @@ struct CommentOptionsPopup : Modify<CommentOptionsPopupIDs, CommentOptionsPopup>
 
     void init(GJComment* comment, bool p1) {
         if (!CommentOptionsPopup::init(comment, p1)) return false;
+        
         NodeIDs::get()->provide(this);
+        
         return true;
     }
 };
