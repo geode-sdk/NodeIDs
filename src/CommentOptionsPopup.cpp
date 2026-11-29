@@ -79,7 +79,7 @@ struct CommentOptionsPopupIDs : Modify<CommentOptionsPopupIDs, CommentOptionsPop
         }
     }
 
-    void init(GJComment* comment, bool p1) {
+    bool init(GJComment* comment, bool p1) {
         if (!CommentOptionsPopup::init(comment, p1)) return false;
         
         NodeIDs::get()->provide(this);
