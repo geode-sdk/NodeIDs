@@ -6,7 +6,7 @@ using namespace geode::prelude;
 using namespace geode::node_ids;
 
 $register_ids(CommentOptionsPopup) {
-    if (this->m_comment->m_commentDeleted || !this->m_mainLayer) return;
+    if (!this->m_comment || this->m_comment->m_commentDeleted || !this->m_mainLayer) return;
 
     this->m_mainLayer->setID("main-layer");
 
@@ -28,7 +28,8 @@ $register_ids(CommentOptionsPopup) {
             "copy-comment-button"
         );
         
-        bool isOwnComment = this->m_comment->m_userScore->m_accountID == GJAccountManager::sharedState()->m_accountID;
+        int ownAccountID = GJAccountManager::sharedState()->m_accountID;
+        bool isOwnComment = (this->m_comment->m_userScore && this->m_comment->m_userScore->m_accountID == ownAccountID) || (this->m_comment->m_accountID == ownAccountID);
 
         if (isOwnComment) {
             setIDs(
