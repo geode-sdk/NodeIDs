@@ -144,11 +144,12 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
 
         PlayLayer::showNewBest(newReward, orbs, diamonds, demonKey, noRetry, noTitle);
 
-        for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
-            if (nodes.contains(child))
-                continue;
+        auto children = this->getChildrenExt();
 
-            if (child->getZOrder() != 100)
+        for (auto it = children.rbegin(); it != children.rend(); ++it) {
+            auto child = *it;
+
+            if (nodes.contains(child) || child->getZOrder() != 100 || !child->getID().empty() || !exact_cast<CCNode*>(child))
                 continue;
 
             const int expChildren = (noTitle ? 0 : 1) + 1 + (diamonds > 0 ? 2 : 0) + (orbs > 0 ? 2 : 0);
