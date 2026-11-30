@@ -21,20 +21,27 @@ $register_ids(CommentOptionsPopup) {
     );
 
     if (auto reportMenu = this->m_mainLayer->getChildByID("report-menu")) {
-        size_t menuIdx = 0;
         setIDs(
             reportMenu,
             menuIdx,
             "close-button",
-            "copy-comment-button",
-            "report-comment-button"
+            "copy-comment-button"
         );
+        
+        bool isOwnComment = this->m_comment->m_userScore->m_accountID == GJAccountManager::sharedState()->m_accountID;
+
+        if (isOwnComment) {
+            setIDs(
+                reportMenu,
+                2,
+                "report-comment-button"
+            );
+        }
 
         auto closeButton = reportMenu->getChildByID("close-button");
         auto copyCommentButton = reportMenu->getChildByID("copy-comment-button");
         auto reportCommentButton = reportMenu->getChildByID("report-comment-button");
         auto background = this->m_mainLayer->getChildByID("background");
-        bool isOwnComment = this->m_comment->m_userScore->m_accountID == GJAccountManager::sharedState()->m_accountID;
 
         if (!closeButton || !copyCommentButton || !background) return;
         if (!reportCommentButton && !isOwnComment) log::warn("Report Button node was not in its expected place for a comment that was not your own! Node IDs may be incorrect!");
