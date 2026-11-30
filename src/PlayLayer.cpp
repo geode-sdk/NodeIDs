@@ -204,6 +204,7 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
             }
 
             child->setID("new-best-node");
+            break;
         }
     }
 };
