@@ -23,7 +23,7 @@ $register_ids(CommentOptionsPopup) {
     if (auto reportMenu = this->m_mainLayer->getChildByID("report-menu")) {
         setIDs(
             reportMenu,
-            menuIdx,
+            0,
             "close-button",
             "copy-comment-button"
         );
