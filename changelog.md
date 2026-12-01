@@ -1,4 +1,8 @@
 # Node IDs Changelog
+## v1.24.1
+* Fix `editor-layer-input-bg` not being in `editor-layer-container` [#199](https://github.com/geode-sdk/NodeIDs/pull/199)
+* Fix crash when entering certain levels with shaders
+
 ## v1.24.0
 * Add NewsPopup [#181](https://github.com/geode-sdk/NodeIDs/pull/181)
 * Add DailyRecallUnlockPopup and the daily recall varient of the button in LevelCell [#189](https://github.com/geode-sdk/NodeIDs/pull/189)
