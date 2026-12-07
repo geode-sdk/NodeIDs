@@ -1,4 +1,34 @@
 # Node IDs Changelog
+## v1.24.1
+* Fix `editor-layer-input-bg` not being in `editor-layer-container` [#199](https://github.com/geode-sdk/NodeIDs/pull/199)
+* Fix crash when entering certain levels with shaders
+
+## v1.24.0
+* Add NewsPopup [#181](https://github.com/geode-sdk/NodeIDs/pull/181)
+* Add DailyRecallUnlockPopup and the daily recall varient of the button in LevelCell [#189](https://github.com/geode-sdk/NodeIDs/pull/189)
+* Fix misalignments and missing IDs in UILayer, ShardsPage, MemberListPopup, GJCompactUserCell, LevelListCell, PlayerObject
+* Fix MemberListPopup being empty
+* Fix iOS Safe areas not being accounted for in EditButtonBar [#190](https://github.com/geode-sdk/NodeIDs/pull/190)
+* Fix bottom-button-menu layout when startpos-container coin-container both visible [#192](https://github.com/geode-sdk/NodeIDs/pull/192)
+
+## v1.24.0-beta
+* Update to 2.2091 and Geode v6
+  * Update CommentCell, CustomSongWidget, EditButtonBar, EditLevelLayer, EditorPauseLayer, EditorUI, EndLevelLayer, FRequestProfilePage, FriendRequestPopup, FriendsProfilePage, GJRequestCell, InfoLayer, LevelBrowserLayer, LevelCell, LevelInfoLayer, LevelListLayer, LevelSearchLayer, LevelSelectLayer, LevelSettingsLayer, MoreOptionsLayer, OptionsLayer, PauseLayer, ProfilePage, RewardsPage, SetGroupIDLayer, SetIDPopup, SetupMoveCommandPopup, SetupOpacityPopup
+* Add FriendPickerPopup, GJCompactUserCell, GJMessagePopup, GJRotationControl, GJScaleControl, GJThreadCell, GJTransformControl, GameSettingsLayer, InvitesPopup, MemberListPopup, MessageThreadsPage, MessagesProfilePage, ScrollableContentLayer, StartPosLayer, ThreadDescPopup, ThreadOptionsPopup, ThreadSearchPopup, ThreadViewPopup
+* Fix misalignments and missing IDs in ConfigureHSVWidget, DemonInfoPopup, GJLevelScoreCell, GauntletLayer, GauntletNode, GauntletSelectLayer, GJScoreCell, ItemInfoPopup, LevelAreaLayer, LevelLeaderboard, LikeItemLayer, PlayLayer, PurchaseInfoPopup, SecretLayer2, SecretLayer3, SecretLayer4, SecretRewardsLayer, StarInfoPopup
+* Remove GJUserCell (it no longer exists in the game)
+
+PRs accepted in this update:
+* Fix the controller ids overriding coin ids [#164](https://github.com/geode-sdk/NodeIDs/pull/164)
+* iOS safe areas [#168](https://github.com/geode-sdk/NodeIDs/pull/168)
+* Added IDs to LevelSettingsLayer [#171](https://github.com/geode-sdk/NodeIDs/pull/171)
+* 2.2091 (unfinished) [#178](https://github.com/geode-sdk/NodeIDs/pull/178)
+* some new menus [#179](https://github.com/geode-sdk/NodeIDs/pull/179)
+* Editor Node IDs [#180](https://github.com/geode-sdk/NodeIDs/pull/180)
+* fix build [#183](https://github.com/geode-sdk/NodeIDs/pull/183)
+* Fix a severe and continuous lapse in judgement [#187](https://github.com/geode-sdk/NodeIDs/pull/187)
+
+
 ## v1.23.3
 * Fix link controls positioning on mobile
 * Fix buttons not getting added to bottom menu in ProfilePage if user does not have messages enabled

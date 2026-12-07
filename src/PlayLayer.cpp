@@ -9,8 +9,12 @@ using namespace geode::prelude;
 using namespace geode::node_ids;
 
 $register_ids(PlayLayer) {
-    setIDSafe(this, 1, "main-node");
-    auto mainNode = this->getChildByID("main-node");
+    if (auto shaderLayer = this->getChildByType<ShaderLayer>(0)) {
+		setIDSafe(shaderLayer, 1, "main-node");
+	} else {
+		setIDSafe(this, 1, "main-node");		
+	}
+    auto mainNode = this->getChildByIDRecursive("main-node");
     setIDSafe<CCSprite>(mainNode, 0, "background");
     setIDSafe<CCLayer>(mainNode, 0, "batch-layer");
 
@@ -104,7 +108,9 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
 
         // Shouldn't be false, but just in case
         if (isSizeCorrect) {
-            setIDSafe<CCSprite>(this->getChildByID("main-node"), 0, "background");
+            if(auto node = this->getChildByIDRecursive("main-node")) {
+                setIDSafe<CCSprite>(node, 0, "background");
+            }
 
             auto debugText = typeinfo_cast<CCLabelBMFont*>(newNodes[0]);
             auto progressBar = typeinfo_cast<CCSprite*>(newNodes[1]);

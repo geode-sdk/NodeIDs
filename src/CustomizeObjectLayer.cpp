@@ -2,6 +2,7 @@
 
 #include <Geode/modify/CustomizeObjectLayer.hpp>
 #include <Geode/utils/NodeIDs.hpp>
+#include <Geode/ObjectIDs.hpp>
 
 using namespace geode::prelude;
 using namespace geode::node_ids;
@@ -60,8 +61,7 @@ $register_ids(CustomizeObjectLayer) {
 
     int idOffset = 25;
 
-    // Text object and counter object
-    if (m_targetObject && m_targetObject->m_objectID == 914) {
+    if (m_targetObject && m_targetObject->m_objectID == ObjectID::Text) {
         setIDs(
             m_buttonMenu,
             idOffset,
@@ -71,7 +71,7 @@ $register_ids(CustomizeObjectLayer) {
             "next-free-button"
         );
         idOffset += 4;
-    } else if (m_targetObject && m_targetObject->m_objectID == 1615) {
+    } else if (m_targetObject && m_targetObject->m_objectID == ObjectID::CounterLabel) {
         setIDs(
             m_buttonMenu,
             idOffset,
