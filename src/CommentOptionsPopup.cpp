@@ -6,19 +6,35 @@ using namespace geode::prelude;
 using namespace geode::node_ids;
 
 $register_ids(CommentOptionsPopup) {
-    if (!this->m_comment || this->m_comment->m_commentDeleted || !this->m_mainLayer) return;
+    if (!this->m_comment || !this->m_mainLayer) return;
 
     this->m_mainLayer->setID("main-layer");
 
+    size_t idx = 0;
 	setIDs(
         this->m_mainLayer,
-        0,
+        idx,
         "background",
         "report-menu",
-        "username-label",
-        "date-label",
+        "username-label"
+    );
+    idx += 3;
+
+    if (m_comment->m_timestamp > 0 || !m_comment->m_uploadDate.empty()) {
+        setIDs(
+            m_mainLayer,
+            idx,
+            "date-label"
+        );
+        idx++;
+    }
+
+    setIDs(
+        m_mainLayer,
+        idx,
         "comment-text-area-label"
     );
+    idx++;
 
     if (auto reportMenu = this->m_mainLayer->getChildByID("report-menu")) {
         setIDs(
@@ -28,10 +44,7 @@ $register_ids(CommentOptionsPopup) {
             "copy-comment-button"
         );
         
-        int ownAccountID = GJAccountManager::sharedState()->m_accountID;
-        bool isOwnComment = (this->m_comment->m_userScore && this->m_comment->m_userScore->m_accountID == ownAccountID) || (this->m_comment->m_accountID == ownAccountID);
-
-        if (isOwnComment) {
+        if (this->getUserFlag("can-report"_spr)) {
             setIDs(
                 reportMenu,
                 2,
@@ -44,8 +57,7 @@ $register_ids(CommentOptionsPopup) {
         auto reportCommentButton = reportMenu->getChildByID("report-comment-button");
         auto background = this->m_mainLayer->getChildByID("background");
 
-        if (!closeButton || !copyCommentButton || !background) return;
-        if (!reportCommentButton && !isOwnComment) log::warn("Report Button node was not in its expected place for a comment that was not your own! Node IDs may be incorrect!");
+        if (!closeButton || !copyCommentButton || !background) return
 
         auto winSizeHalved = CCDirector::get()->getWinSize() / 2.f;
 
@@ -93,9 +105,10 @@ struct CommentOptionsPopupIDs : Modify<CommentOptionsPopupIDs, CommentOptionsPop
         }
     }
 
-    bool init(GJComment* comment, bool p1) {
-        if (!CommentOptionsPopup::init(comment, p1)) return false;
+    bool init(GJComment* comment, bool canReport) {
+        if (!CommentOptionsPopup::init(comment, canReport)) return false;
         
+        this->setUserFlag("can-report"_spr, canReport);
         NodeIDs::get()->provide(this);
         
         return true;
