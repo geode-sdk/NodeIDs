@@ -35,53 +35,54 @@ $register_ids(FollowRewardPage) {
     }
     
     auto gm = GameManager::get();
+    auto gsm = GameStatsManager::get();
     auto children = this->m_mainLayer->getChildren();
     int index = 8;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("youtube-label");
-    if (!gm->getUGV("22")) {
+    if (!gm->getUGV("22") && !gsm->isSpecialChestUnlocked("0007")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("youtube-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("twitter-label");
-    if (!gm->getUGV("24")) {
+    if (!gm->getUGV("24") && !gsm->isSpecialChestUnlocked("0008")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("twitter-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("facebook-label");
-    if (!gm->getUGV("23")) {
+    if (!gm->getUGV("23") && !gsm->isSpecialChestUnlocked("0009")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("facebook-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("twitch-label");
-    if (!gm->getUGV("26")) {
+    if (!gm->getUGV("26") && !gsm->isSpecialChestUnlocked("0010")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("twitch-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("discord-label");
-    if (!gm->getUGV("27")) {
+    if (!gm->getUGV("27") && !gsm->isSpecialChestUnlocked("0011")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("discord-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("reddit-label");
-    if (!gm->getUGV("32")) {
+    if (!gm->getUGV("32") && !gsm->isSpecialChestUnlocked("0024")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("reddit-icon");
     }
     index++;
 
     static_cast<CCNode *>(children->objectAtIndex(index))->setID("spotlight-label");
-    if (!gm->getUGV("39")) {
+    if (!gm->getUGV("39") && !gsm->isSpecialChestUnlocked("0025")) {
         index++;
         static_cast<CCNode *>(children->objectAtIndex(index))->setID("spotlight-icon");
     }
