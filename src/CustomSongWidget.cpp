@@ -23,7 +23,7 @@ $register_ids(CustomSongWidget) {
     m_deleteBtn->setID("delete-button");
     m_infoBtn->setID("info-button");
     m_ncsLogo->setID("ncs-logo");
-    getChildBySpriteFrameName(m_buttonMenu, "statInfoIcon_001.png")->setID("usage-button");
+    m_usageBtn->setID("usage-button");
 };
 
 struct CustomSongWidgetIDs : Modify<CustomSongWidgetIDs, CustomSongWidget> {
