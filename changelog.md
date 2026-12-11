@@ -1,11 +1,11 @@
 # Node IDs Changelog
 ## v1.25.0
-* Add VideoOptionsLayer and MoreVideoOptionsLayer (#170)
-* Add ColorSelectPopup (#173)
-* Add Smart Template IDs (#176)
-* Add FollowRewardPage (#188)
-* Add CommentOptionsPopup IDs (#203) 
-* Add New Best node IDs to PlayLayer (#204) 
+* Add VideoOptionsLayer and MoreVideoOptionsLayer [#170](https://github.com/geode-sdk/NodeIDs/pull/170)
+* Add ColorSelectPopup [#173](https://github.com/geode-sdk/NodeIDs/pull/173)
+* Add Smart Template IDs [#176](https://github.com/geode-sdk/NodeIDs/pull/176)
+* Add FollowRewardPage [#188](https://github.com/geode-sdk/NodeIDs/pull/188)
+* Add CommentOptionsPopup IDs [#203](https://github.com/geode-sdk/NodeIDs/pull/203)
+* Add New Best node IDs to PlayLayer [#204](https://github.com/geode-sdk/NodeIDs/pull/204)
 * Add back left-menu to ProfilePage
 * Fix CustomSongWidget crash with outdated textures
 
