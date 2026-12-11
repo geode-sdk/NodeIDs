@@ -20,7 +20,7 @@ $register_ids(CommentOptionsPopup) {
     );
     idx += 3;
 
-    if (m_comment->m_timestamp > 0 || !m_comment->m_uploadDate.empty()) {
+    if (m_comment->m_uploadDateUnix > 0 || !m_comment->m_uploadDate.empty()) {
         setIDs(
             m_mainLayer,
             idx,
@@ -57,7 +57,7 @@ $register_ids(CommentOptionsPopup) {
         auto reportCommentButton = reportMenu->getChildByID("report-comment-button");
         auto background = this->m_mainLayer->getChildByID("background");
 
-        if (!closeButton || !copyCommentButton || !background) return
+        if (!closeButton || !copyCommentButton || !background) return;
 
         auto winSizeHalved = CCDirector::get()->getWinSize() / 2.f;
 
