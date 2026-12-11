@@ -33,7 +33,7 @@ $register_ids(SetupSmartBlockLayer) {
             int btnOff = 0;
             setIDSafe<CCMenuItemSpriteExtra>(smartBlockMenu, btnOff, "back-button");
             btnOff++;
-            setIDSafe<InfoAlertButton>(smartBlockMenu, btnOff, "info-button");
+            setIDSafe<InfoAlertButton>(smartBlockMenu, 0, "info-button");
             setIDSafe<CCMenuItemSpriteExtra>(smartBlockMenu, btnOff, "create-button");
             btnOff++;
             setIDSafe<CCMenuItemSpriteExtra>(smartBlockMenu, btnOff, "template-button");
