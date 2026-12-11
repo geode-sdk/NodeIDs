@@ -1,4 +1,14 @@
 # Node IDs Changelog
+## v1.25.0
+* Add VideoOptionsLayer and MoreVideoOptionsLayer (#170)
+* Add ColorSelectPopup (#173)
+* Add Smart Template IDs (#176)
+* Add FollowRewardPage (#188)
+* Add CommentOptionsPopup IDs (#203) 
+* Add New Best node IDs to PlayLayer (#204) 
+* Add back left-menu to ProfilePage
+* Fix CustomSongWidget crash with outdated textures
+
 ## v1.24.1
 * Fix `editor-layer-input-bg` not being in `editor-layer-container` [#199](https://github.com/geode-sdk/NodeIDs/pull/199)
 * Fix crash when entering certain levels with shaders
