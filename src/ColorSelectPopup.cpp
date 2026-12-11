@@ -10,9 +10,14 @@ $register_ids(ColorSelectPopup) {
     bool pauseMenu = this->m_colorAction != nullptr;
     bool newColorTrigger = this->m_newColorTrigger;
     bool backgroundTrigger = this->m_backgroundTrigger;
+    bool colorTrigger = this->m_colorTrigger;
+    bool noChannel = this->m_noChannel;
 
-    setIDSafe<CCLabelBMFont>(this, 0, "copy-opacity-label");
-    setIDSafe<CCLabelBMFont>(this, 1, "channel-id-label");
+    size_t rootLabelIdx = 0;
+    if (!noChannel) {
+        setIDSafe<CCLabelBMFont>(this, rootLabelIdx++, "copy-opacity-label");
+    }
+    setIDSafe<CCLabelBMFont>(this, rootLabelIdx++, "channel-id-label");
     setIDSafe<ConfigureHSVWidget>(this, 0, "legacy-hsv-widget");
 
     setIDSafe<CCScale9Sprite>(m_mainLayer, 0, "background");
@@ -40,35 +45,44 @@ $register_ids(ColorSelectPopup) {
         setIDSafe<CCScale9Sprite>(m_mainLayer, 3, "green-background");
         setIDSafe<CCScale9Sprite>(m_mainLayer, 4, "blue-background");
         setIDSafe<CCScale9Sprite>(m_mainLayer, 5, "hex-background");
-
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 1, "opacity-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 2, "player-color-1-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 3, "player-color-2-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 4, "blending-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 5, "copy-color-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 6, "legacy-hsv-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 7, "red-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 8, "green-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 9, "blue-label");
-        setIDSafe<CCLabelBMFont>(m_mainLayer, 10, "hex-label");
-
+        size_t labelIdx = 1;
+        if (!noChannel) {
+            if (colorTrigger) {
+                setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "opacity-label");
+            }
+            setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "player-color-1-label");
+            setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "player-color-2-label");
+            if (colorTrigger) {
+                setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "blending-label");
+            }
+            setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "copy-color-label");
+            setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "legacy-hsv-label");
+        }
+        setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "red-label");
+        setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "green-label");
+        setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "blue-label");
+        setIDSafe<CCLabelBMFont>(m_mainLayer, labelIdx++, "hex-label");
         setIDSafe<CCTextInputNode>(m_mainLayer, 0, "channel-id-input");
         setIDSafe<CCTextInputNode>(m_mainLayer, 1, "red-input");
         setIDSafe<CCTextInputNode>(m_mainLayer, 2, "green-input");
         setIDSafe<CCTextInputNode>(m_mainLayer, 3, "blue-input");
         setIDSafe<CCTextInputNode>(m_mainLayer, 4, "hex-input");
-
-        setIDSafe<Slider>(m_mainLayer, 0, "opacity-slider");
-
+        if (colorTrigger && !noChannel) {
+            setIDSafe<Slider>(m_mainLayer, 0, "opacity-slider");
+        }
         if (menu) {
             setIDSafe<CCMenuItemSpriteExtra>(menu, 4, "channel-id-prev-button");
             setIDSafe<CCMenuItemSpriteExtra>(menu, 5, "channel-id-next-button");
             setIDSafe<CCMenuItemSpriteExtra>(menu, 6, "special-channel-select-button");
-
-            setIDSafe<CCMenuItemToggler>(menu, 2, "blending-toggle");
-            setIDSafe<CCMenuItemToggler>(menu, 3, "copy-color-toggle");
-            setIDSafe<CCMenuItemToggler>(menu, 4, "copy-opacity-toggle");
-            setIDSafe<CCMenuItemToggler>(menu, 5, "legacy-hsv-toggle");
+            if (!noChannel) {
+                size_t toggleIdx = 2;
+                if (colorTrigger) {
+                    setIDSafe<CCMenuItemToggler>(menu, toggleIdx++, "blending-toggle");
+                }
+                setIDSafe<CCMenuItemToggler>(menu, toggleIdx++, "copy-color-toggle");
+                setIDSafe<CCMenuItemToggler>(menu, toggleIdx++, "copy-opacity-toggle");
+                setIDSafe<CCMenuItemToggler>(menu, toggleIdx++, "legacy-hsv-toggle");
+            }
         }
     } else if (!newColorTrigger && backgroundTrigger) {
         setIDSafe<CCScale9Sprite>(m_mainLayer, 1, "fade-time-background");
