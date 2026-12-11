@@ -63,6 +63,20 @@ $register_ids(ProfilePage) {
     m_buttonMenu->getChildByType<CCMenuItemSpriteExtra>(buttonOffset)->setID("refresh-button");
     buttonOffset++;
 
+    auto leftMenu = CCMenu::create();
+    leftMenu->setLayout(
+        ColumnLayout::create()
+            ->setGap(3.f)
+            ->setAxisAlignment(AxisAlignment::Start)
+            ->setAxisReverse(false)
+    );
+    leftMenu->setID("left-menu");
+    leftMenu->setPosition({(winSize.width / 2) - 197.5f, (winSize.height / 2) - 27.f});
+    leftMenu->setContentSize({60, 45});
+    leftMenu->setAnchorPoint({0.5f, 0.f});
+    leftMenu->setZOrder(10);
+    m_mainLayer->addChild(leftMenu);
+
     auto rightMenu = CCMenu::create();
     rightMenu->setLayout(
         ColumnLayout::create()
@@ -71,8 +85,9 @@ $register_ids(ProfilePage) {
             ->setAxisReverse(false)
     );
     rightMenu->setID("right-menu");
-    rightMenu->setPosition({(winSize.width / 2) + 197.5f, (winSize.height / 2) + 15.f});
-    rightMenu->setContentSize({60, 84});
+    rightMenu->setPosition({(winSize.width / 2) + 197.5f, (winSize.height / 2) - 27.f});
+    rightMenu->setContentSize({60, 45});
+    rightMenu->setAnchorPoint({0.5f, 0.f});
     rightMenu->setZOrder(10);
     m_mainLayer->addChild(rightMenu);
 
