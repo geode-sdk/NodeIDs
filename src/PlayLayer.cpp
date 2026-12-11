@@ -61,6 +61,10 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
         if (!self.setHookPriority("PlayLayer::setupHasCompleted", GEODE_ID_PRIORITY)) {
             log::warn("Failed to set PlayLayer::setupHasCompleted hook priority, node IDs may not work properly");
         }
+
+        if (!self.setHookPriority("PlayLayer::showNewBest", GEODE_ID_PRIORITY)) {
+            log::warn("Failed to set PlayLayer::showNewBest hook priority, node IDs may not work properly");
+        }
     }
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
@@ -138,4 +142,75 @@ struct PlayLayerIDs : Modify<PlayLayerIDs, PlayLayer> {
         }
     }
 
+    void showNewBest(bool newReward, int orbs, int diamonds, bool demonKey, bool noRetry, bool noTitle) {
+        std::unordered_set<CCNode*> nodes;
+        for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
+            nodes.insert(child);
+        }
+
+        PlayLayer::showNewBest(newReward, orbs, diamonds, demonKey, noRetry, noTitle);
+
+        auto children = this->getChildrenExt();
+
+        for (auto it = children.rbegin(); it != children.rend(); ++it) {
+            auto child = *it;
+
+            if (nodes.contains(child) || child->getZOrder() != 100 || !child->getID().empty() || !exact_cast<CCNode*>(child))
+                continue;
+
+            const int expChildren = (noTitle ? 0 : 1) + 1 + (diamonds > 0 ? 2 : 0) + (orbs > 0 ? 2 : 0);
+            if (child->getChildrenCount() != expChildren)
+                continue;
+
+            CCNode* titleNode = nullptr;
+            CCLabelBMFont* percentageLabel = nullptr;
+            CCLabelBMFont* orbsLabel = nullptr;
+            CCSprite* orbsSprite = nullptr;
+            CCLabelBMFont* diamondsLabel = nullptr;
+            CCSprite* diamondsSprite = nullptr;
+            int index = 0;
+
+            // New Best CCSprite / "New Reward!" CCLabelBMFont / "Do Not" text CCLabelBMFont
+            if (!noTitle)
+                titleNode = child->getChildByIndex(index++);
+
+            percentageLabel = typeinfo_cast<CCLabelBMFont*>(child->getChildByIndex(index++));
+            if (!percentageLabel || std::string_view(percentageLabel->getString()) != fmt::format("{}%", m_lastAttemptPercent))
+                continue;
+
+            if (diamonds > 0) {
+                diamondsLabel = typeinfo_cast<CCLabelBMFont*>(child->getChildByIndex(index++));
+                diamondsSprite = typeinfo_cast<CCSprite*>(child->getChildByIndex(index++));
+
+                if (!diamondsLabel || !diamondsSprite || !isSpriteFrameName(diamondsSprite, "GJ_bigDiamond_001.png"))
+                    continue;
+            }
+
+            if (orbs > 0) {
+                orbsLabel = typeinfo_cast<CCLabelBMFont*>(child->getChildByIndex(index++));
+                orbsSprite = typeinfo_cast<CCSprite*>(child->getChildByIndex(index++));
+
+                if (!orbsLabel || !orbsSprite || !isSpriteFrameName(orbsSprite, "currencyOrbIcon_001.png"))
+                    continue;
+            }
+
+            if (!noTitle)
+                titleNode->setID("title-node");
+
+            percentageLabel->setID("percentage-label");
+
+            if (diamonds > 0) {
+                diamondsLabel->setID("diamonds-label");
+                diamondsSprite->setID("diamonds-icon");
+            }
+
+            if (orbs > 0) {
+                orbsLabel->setID("orbs-label");
+                orbsSprite->setID("orbs-icon");
+            }
+
+            child->setID("new-best-node");
+            break;
+        }
+    }
 };
