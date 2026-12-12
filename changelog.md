@@ -1,4 +1,7 @@
 # Node IDs Changelog
+## v1.25.1
+* Fix MoreVideoOptionsLayer misalignments on non-Windows
+
 ## v1.25.0
 * Add VideoOptionsLayer and MoreVideoOptionsLayer [#170](https://github.com/geode-sdk/NodeIDs/pull/170)
 * Add ColorSelectPopup [#173](https://github.com/geode-sdk/NodeIDs/pull/173)
