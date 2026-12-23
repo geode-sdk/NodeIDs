@@ -165,7 +165,9 @@ $register_ids(EditorUI) {
             ->setGap(-1.f)
             ->setMainAxisAlignment(MainAxisAlignment::End)
             ->setCrossAxisScaling(AxisScaling::Fit)
-            ->setMainAxisScaling(AxisScaling::Fit),
+            ->setMainAxisScaling(AxisScaling::Fit)
+            // fixes enabling editor link buttons when editor starts with them off.
+            ->ignoreInvisibleChildren(false),
         m_enableLinkBtn,
         m_linkBtn,
         m_unlinkBtn
