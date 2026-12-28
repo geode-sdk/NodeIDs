@@ -1,5 +1,3 @@
-#include <typeindex>
-
 #include <Geode/Geode.hpp>
 #include <Geode/modify/SetupPulsePopup.hpp>
 #include <Geode/utils/NodeIDs.hpp>
